@@ -1,0 +1,28 @@
+[project]
+name = "disaster-management-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "AmanTayal13", email = "ce24btech11003@iith.ac.in" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "boto3>=1.34",
+    "botocore>=1.45.5",
+    "langchain-aws>=0.2",
+    "langchain-core>=0.3",
+    "langchain-google-genai>=2.0",
+    "langgraph>=0.2",
+    "pydantic>=2.7",
+    "pytest>=8.0",
+    "python-dotenv>=1.0",
+    "streamlit>=1.36",
+]
+
+[project.scripts]
+disaster-management-agent = "disaster_management_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
