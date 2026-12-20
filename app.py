@@ -1379,41 +1379,6 @@ def _render_supply_station_dashboard(user: dict[str, Any]) -> None:
         else:
             st.info("No allocations for your station yet.")
 
-    with tab_map:
-        st.subheader("Live Relief Operations Map")
-        st.caption(
-            "Warehouses are marked with a house icon, supply stations with priority-colored circles, "
-            "and approved/dispatched allocations are drawn along real road routes (cached via OSRM)."
-        )
-        c_t1, c_t2 = st.columns(2)
-        show_dispatched = c_t1.checkbox("Include dispatched routes (dashed green)", value=True)
-        fetch_roads = c_t2.checkbox("Fetch missing road routes via OSRM", value=True)
-
-        map_data = build_map_data(
-            db_path=DEFAULT_DB_PATH,
-            include_dispatched=show_dispatched,
-            fetch_missing_routes=fetch_roads,
-        )
-        mc1, mc2, mc3 = st.columns(3)
-        mc1.metric("Mapped Warehouses", len(map_data["warehouses"]))
-        mc2.metric("Mapped Supply Stations", len(map_data["stations"]))
-        mc3.metric("Active Routes Drawn", len(map_data["routes"]))
-
-        if map_data["warehouses"] or map_data["stations"]:
-            components.html(render_map_html(map_data, height=560), height=575, scrolling=False)
-        else:
-            st.info("No warehouses or supply stations have coordinates yet. Add them in **Distances & Routing**.")
-
-        if map_data["missing_coords"]:
-            with st.expander(f"Locations missing coordinates ({len(map_data['missing_coords'])})"):
-                for item in map_data["missing_coords"]:
-                    st.write(f"- {item}")
-
-        if map_data["route_warnings"]:
-            with st.expander(f"Route notes ({len(map_data['route_warnings'])})"):
-                for warn in map_data["route_warnings"]:
-                    st.warning(warn)
-
     with tab_ai:
         st.subheader("Supply Station AI Assistant")
         _render_chat_panel(
